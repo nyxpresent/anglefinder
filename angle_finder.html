@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angle Finder — Creator's Story Lab</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#18202d;--muted:#6e7787;--line:#e6eaf1;--accent:#7557e8;--accent2:#a78bfa;--soft:#f0ecff;--mint:#dff8ef;--shadow:0 18px 50px rgba(35,30,75,.09)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 0%,#eee9ff 0,transparent 28%),radial-gradient(circle at 100% 8%,#e1f8f0 0,transparent 25%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);min-height:100vh}
+.wrap{max-width:940px;margin:0 auto;padding:34px 18px 70px}.hero{text-align:center;margin:10px auto 26px}.mark{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 5px 20px #34276b0d}.hero h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.055em;margin:16px 0 8px}.hero h1 span{background:linear-gradient(100deg,#7557e8,#b36ce5,#36b98b);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,4vw,32px)}.section-head{display:flex;align-items:center;gap:11px;margin-bottom:16px}.section-head .num{width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}.section-head h2{font-size:17px;margin:0}.hint{font-size:12px;color:var(--muted);margin:-8px 0 12px 41px}
+label{display:block;font-weight:700;font-size:13px;margin:0 0 8px}textarea,input{width:100%;border:1px solid #dfe4ed;background:#fcfdff;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:.2s}textarea{min-height:76px;resize:vertical}input:focus,textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 4px #7557e817}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.field.full{grid-column:1/-1}.field .sub{font-size:11px;color:var(--muted);margin-top:6px}
+.emotions{display:flex;flex-wrap:wrap;gap:8px}.emotion input{display:none}.emotion span{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:9px 13px;font-size:13px;cursor:pointer;color:#50596a;background:#fff;transition:.18s}.emotion input:checked+span{background:var(--soft);border-color:#b9a9ff;color:#5e42ca;font-weight:750}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:14px;cursor:pointer;transition:.2s}.primary{background:linear-gradient(100deg,#7557e8,#8a68ef);color:#fff;box-shadow:0 8px 18px #7557e833;flex:1}.primary:hover{transform:translateY(-1px);filter:brightness(1.04)}.secondary{background:#f1f3f8;color:#4c5565}.results{display:none;margin-top:22px}.results.show{display:block}.result-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}.result-title h2{font-size:20px;margin:0}.pill{font-size:11px;font-weight:800;color:#23845f;background:var(--mint);padding:7px 10px;border-radius:99px}.angle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.angle{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.angle h3{font-size:13px;margin:0 0 7px;color:#674bd0}.angle p{font-size:13px;line-height:1.5;margin:0;color:#394253;white-space:pre-wrap}.angle .empty{color:#9aa2af;font-style:italic}.subhead{font-size:15px;margin:22px 0 10px}.output{border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:10px;background:#fcfcff}.output h3{font-size:13px;margin:0 0 8px}.output p{font-size:13px;line-height:1.65;white-space:pre-wrap;margin:0}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.step{background:#f7f5ff;border:1px solid #ebe5ff;border-radius:11px;padding:10px 8px;text-align:center}.step b{display:block;font-size:11px;color:#684bd0}.step small{font-size:10px;color:#737b8b}.foot{color:#8b93a1;text-align:center;font-size:11px;margin-top:20px}
+@media(max-width:650px){.fields,.angle-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.flow{grid-template-columns:1fr}.step{text-align:left;display:flex;justify-content:space-between;align-items:center}.hint{margin-left:0}.result-title{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="mark">✦ Creator's Story Lab</div>
+  <h1><span>ANGLE FINDER</span></h1>
+  <p>Find the story behind the facts. Temukan sudut cerita sebelum mulai menulis.</p>
+</header>
+<main class="card">
+  <div class="section-head"><div class="num">01</div><h2>Topik yang ingin dibedah</h2></div>
+  <textarea id="topic" placeholder="Contoh: Selalu ada kejadian lucu setiap kali Hearts2Hearts hadir di momen award..."></textarea>
+  <div class="fields">
+    <div class="field full">
+      <div class="section-head"><div class="num">02</div><h2>Apa hal paling unik?</h2></div>
+      <textarea id="unique" placeholder="Apa yang tidak biasa, mengejutkan, atau berbeda dari topik ini?"></textarea>
+    </div>
+    <div class="field">
+      <div class="section-head"><div class="num">03</div><h2>Apa yang bertolak belakang?</h2></div>
+      <textarea id="contrast" placeholder="Apa yang berlawanan dengan ekspektasi?"></textarea>
+    </div>
+    <div class="field">
+      <div class="section-head"><div class="num">04</div><h2>Apa dampaknya?</h2></div>
+      <textarea id="impact" placeholder="Apa akibat, perubahan, atau makna lebih luasnya?"></textarea>
+    </div>
+    <div class="field">
+      <div class="section-head"><div class="num">05</div><h2>Emosi apa yang ingin dibangun?</h2></div>
+      <div class="emotions">
+        <label class="emotion"><input type="radio" name="emotion" value="Kagum"><span>✦ Kagum</span></label>
+        <label class="emotion"><input type="radio" name="emotion" value="Lucu" checked><span>😂 Lucu</span></label>
+        <label class="emotion"><input type="radio" name="emotion" value="Penasaran"><span>👀 Penasaran</span></label>
+        <label class="emotion"><input type="radio" name="emotion" value="Haru"><span>♡ Haru</span></label>
+        <label class="emotion"><input type="radio" name="emotion" value="Bangga"><span>🏆 Bangga</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <div class="section-head"><div class="num">06</div><h2>Apa yang belum diketahui penonton?</h2></div>
+      <textarea id="curiosity" placeholder="Informasi apa yang bisa memancing rasa ingin tahu?"></textarea>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="find">Temukan angle ceritaku ↗</button>
+    <button class="btn secondary" id="reset" type="button">Reset</button>
+  </div>
+  <section class="results" id="results">
+    <div class="result-title"><h2>Hasil brainstorming</h2><span class="pill">ANGLE MAP READY</span></div>
+    <div class="angle-grid" id="angleGrid"></div>
+    <h3 class="subhead">Pilihan intro / hook</h3>
+    <div id="hooks"></div>
+    <h3 class="subhead">Rangka alur CSE</h3>
+    <div class="flow">
+      <div class="step"><b>FACT</b><small>Informasi utama</small></div>
+      <div class="step"><b>REACTION</b><small>Makna / respons</small></div>
+      <div class="step"><b>NEW FACT</b><small>Fakta berikutnya</small></div>
+      <div class="step"><b>NEW REACTION</b><small>Perkembangan emosi</small></div>
+      <div class="step"><b>PAYOFF</b><small>Kesimpulan / hadiah</small></div>
+    </div>
+    <div class="output"><h3>Benang merah cerita (draft awal)</h3><p id="thread"></p></div>
+    <div class="actions"><button class="btn primary" id="copy">Salin hasil brainstorming</button></div>
+  </section>
+</main>
+<div class="foot">ANGLE FINDER · A thinking tool for curious creators</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function selectedEmotion(){return document.querySelector('input[name="emotion"]:checked')?.value||'Lucu'}
+function make(){
+ const topic=val('topic'),u=val('unique'),c=val('contrast'),i=val('impact'),q=val('curiosity'),e=selectedEmotion();
+ if(!topic){$('topic').focus();alert('Isi topiknya dulu, bro!');return}
+ const items=[['Unexpected Fact',u],['Contrast Hook',c],['Consequence Hook',i],['Curiosity Gap',q],['Emotional Direction',`Emosi utama yang ingin dibangun: ${e}.`]];
+ $('angleGrid').innerHTML=items.map(([t,v])=>`<article class="angle"><h3>${t}</h3><p class="${v?'':'empty'}">${v?esc(v):'Belum diisi — angle ini bisa dieksplorasi lagi.'}</p></article>`).join('');
+ const hooks=[];
+ if(u)hooks.push(['Unexpected Fact',`“Ada satu hal yang membuat ${topic.toLowerCase()} ini berbeda: ${u}”`]);
+ if(c)hooks.push(['Contrast',`“Sekilas ${topic.toLowerCase()} terlihat biasa saja. Tapi justru ${c}”`]);
+ if(q)hooks.push(['Curiosity Gap',`“Ada satu hal yang mungkin belum banyak diketahui: ${q}”`]);
+ if(!hooks.length)hooks.push(['Opening premise',`“${topic}. Mari kita lihat sisi paling menarik dari cerita ini.”`]);
+ $('hooks').innerHTML=hooks.map(([t,v])=>`<div class="output"><h3>${t}</h3><p>${esc(v)}</p></div>`).join('');
+ $('thread').textContent=`Cerita berangkat dari ${topic}. Bangun rasa ${e.toLowerCase()} melalui fakta utama${u?`: ${u}`:''}. Kembangkan dengan kontras${c?`: ${c}`:' yang relevan dengan topik'}. Perluas cerita melalui dampak${i?`: ${i}`:''}. Tahan satu informasi untuk payoff${q?`: ${q}`:''}. Akhiri dengan kesimpulan yang menjawab janji intro.`;
+ $('results').classList.add('show');$('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('find').addEventListener('click',make);
+$('reset').addEventListener('click',()=>{['topic','unique','contrast','impact','curiosity'].forEach(id=>$(id).value='');document.querySelector('input[name="emotion"][value="Lucu"]').checked=true;$('results').classList.remove('show')});
+$('copy').addEventListener('click',async()=>{const text=`ANGLE FINDER\nTopik: ${val('topic')}\nKeunikan: ${val('unique')}\nKontras: ${val('contrast')}\nDampak: ${val('impact')}\nEmosi: ${selectedEmotion()}\nRasa penasaran: ${val('curiosity')}\n\n${$('angleGrid').innerText}\n\nHOOKS\n${$('hooks').innerText}\n\nALUR CSE\nFACT → REACTION → NEW FACT → NEW REACTION → PAYOFF\n\nBENANG MERAH\n${$('thread').innerText}`;try{await navigator.clipboard.writeText(text);$('copy').textContent='Tersalin ✓';setTimeout(()=>$('copy').textContent='Salin hasil brainstorming',1800)}catch(e){alert(text)}});
+</script>
+</body>
+</html>
